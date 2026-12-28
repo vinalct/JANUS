@@ -31,8 +31,8 @@ sources:
         header_name: chave-api-dados
       request_inputs:
         type: date_window
-        start: 2015-01-01
-        end: 2025-12-31
+        start: 2026-06-01
+        end: 2026-11-30
         step: month
       parameter_bindings:
         mesExtratoInicio:
@@ -122,8 +122,8 @@ sources:
         header_name: chave-api-dados
       request_inputs:
         type: date_window
-        start: 2005-01-01
-        end: 2014-12-31
+        start: 2027-01-01
+        end: 2027-01-31
         step: month
       parameter_bindings:
         mesExtratoInicio:
