@@ -52,7 +52,7 @@ The checked-in source contracts already cover the three core strategy families.
 | dados.gov.br catalog | `catalog` | [`conjuntos_dados.yaml`](conf/contracts/dados_abertos/conjuntos_dados.yaml), [`conjuntos_dados_details.yaml`](conf/contracts/dados_abertos/conjuntos_dados_details.yaml) | Catalog listing and detail sources; disabled by default; require `DADOS_GOV_BR_API_TOKEN` for live execution |
 | IBGE SIDRA | `api` | [`pib_brasil.yaml`](conf/contracts/estatisticas/pib_brasil.yaml), [`agro_abacaxi_pronaf.yaml`](conf/contracts/estatisticas/agro_abacaxi_pronaf.yaml) | Two fixture-reviewed sources; disabled by default; public execution path; use the `ibge.sidra_flat` hook |
 | INEP microdata | `file` | [`censo_escolar_microdados.yaml`](conf/contracts/educacao/censo_escolar_microdados.yaml) | Disabled by default; exercises ZIP extraction and configured CSV read options |
-| Receita Federal CNPJ | `file` | [`conf/contracts/receita_federal/*.yaml`](conf/contracts/receita_federal/) | Empresas, estabelecimentos, socios, simples, and lookup tables with strict contracts; disabled by default; use WebDAV discovery and archive filtering |
+| Receita Federal CNPJ | `file` | [`conf/contracts/receita_federal/*.yaml`](conf/contracts/receita_federal/) | Empresas, estabelecimentos, socios, simples, and lookup tables with strict contracts; disabled by default; use WebDAV discovery and archive filtering; simples also has an incremental source that loads one monthly release per run |
 | `federal_open_data_example` | `api` | [`federal_open_data_example.yaml`](conf/contracts/example/federal_open_data_example.yaml) | Contract example only; points to `example.invalid` and is not a live source |
 
 Output zones live under `data/`:

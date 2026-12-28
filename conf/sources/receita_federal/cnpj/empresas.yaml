@@ -1,77 +1,163 @@
-source_id: receita_federal__cnpj__empresas_full_refresh
-name: Receita Federal - CNPJ Empresas
-description: >
-  Full-refresh ingestion of the headerless CNPJ Empresas files published in the
-  Receita Federal public Nextcloud share. The resolver downloads only Empresas
-  archives and the explicit schema contract supplies the bronze column names.
-owner: janus
-enabled: false
-source_type: file
-strategy: file
-strategy_variant: static_file
-federation_level: federal
-domain: receita_federal
-public_access: true
-tags:
-  - receita-federal
-  - cnpj
-  - empresas
-  - bulk-file
-  - federal
+sources:
+  - source_id: receita_federal__cnpj__empresas_full_refresh
+    name: Receita Federal - CNPJ Empresas
+    description: >
+      Full-refresh ingestion of the headerless CNPJ Empresas files published in the
+      Receita Federal public Nextcloud share. The resolver downloads only Empresas
+      archives and the explicit schema contract supplies the bronze column names.
+    owner: janus
+    enabled: false
+    source_type: file
+    strategy: file
+    strategy_variant: static_file
+    federation_level: federal
+    domain: receita_federal
+    public_access: true
+    tags:
+      - receita-federal
+      - cnpj
+      - empresas
+      - bulk-file
+      - federal
 
-access:
-  url: https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9
-  method: GET
-  format: binary
-  link_resolver: nextcloud_webdav
-  remote_file_pattern: "Empresas*.zip"
-  timeout_seconds: 600
-  auth:
-    type: none
-  pagination:
-    type: none
-  rate_limit:
-    requests_per_minute: 6
-    concurrency: 1
-    backoff_seconds: 60
+    access:
+      url: https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9
+      method: GET
+      format: binary
+      link_resolver: nextcloud_webdav
+      remote_file_pattern: "Empresas*.zip"
+      timeout_seconds: 600
+      auth:
+        type: none
+      pagination:
+        type: none
+      rate_limit:
+        requests_per_minute: 6
+        concurrency: 1
+        backoff_seconds: 60
 
-extraction:
-  mode: full_refresh
-  checkpoint_strategy: none
-  dead_letter_max_items: 5
-  retry:
-    max_attempts: 3
-    backoff_strategy: exponential
-    backoff_seconds: 30
+    extraction:
+      mode: full_refresh
+      checkpoint_strategy: none
+      dead_letter_max_items: 5
+      retry:
+        max_attempts: 3
+        backoff_strategy: exponential
+        backoff_seconds: 30
 
-schema:
-  contract: conf/contracts/receita_federal/cnpj_empresas.yaml
-spark:
-  input_format: csv
-  write_mode: overwrite
-  partition_by:
-    - ingestion_date
-  read_options:
-    header: "false"
-    sep: ";"
-    encoding: "ISO-8859-1"
-    inferSchema: "false"
+    schema:
+      contract: conf/contracts/receita_federal/cnpj_empresas.yaml
+    spark:
+      input_format: csv
+      write_mode: overwrite
+      partition_by:
+        - ingestion_date
+      read_options:
+        header: "false"
+        sep: ";"
+        encoding: "ISO-8859-1"
+        inferSchema: "false"
+        escape: '"'
 
-outputs:
-  raw:
-    path: data/raw/receita_federal/cnpj/empresas
-    format: binary
-  bronze:
-    path: data/bronze/receita_federal/cnpj/empresas
-    format: iceberg
-    namespace: bronze__receita_federal
-    table_name: cnpj_empresas
-  metadata:
-    path: data/metadata/receita_federal/cnpj/empresas
-    format: json
+    outputs:
+      raw:
+        path: data/raw/receita_federal/cnpj/empresas
+        format: binary
+      bronze:
+        path: data/bronze/receita_federal/cnpj/empresas
+        format: iceberg
+        namespace: bronze__receita_federal
+        table_name: cnpj_empresas
+        shared_with:
+          - receita_federal__cnpj__empresas_incremental
+      metadata:
+        path: data/metadata/receita_federal/cnpj/empresas
+        format: json
 
-quality:
-  required_fields:
-    - cnpj_basico
-  unique_fields:
-    - cnpj_basico
+    quality:
+      required_fields:
+        - cnpj_basico
+      unique_fields:
+        - cnpj_basico
+
+  - source_id: receita_federal__cnpj__empresas_incremental
+    name: Receita Federal - CNPJ Empresas
+    description: >
+      Incremental ingestion of the October 2026 CNPJ Empresas release, merged on
+      cnpj_basico. The checkpoint records the last month loaded.
+    owner: janus
+    enabled: false
+    source_type: file
+    strategy: file
+    strategy_variant: versioned_file
+    federation_level: federal
+    domain: receita_federal
+    public_access: true
+    source_hook: receita_federal.cnpj_monthly_release
+    tags:
+      - receita-federal
+      - cnpj
+      - empresas
+      - bulk-file
+      - federal
+
+    access:
+      url: https://arquivos.receitafederal.gov.br/index.php/s/YggdBLfdninEJX9
+      method: GET
+      format: binary
+      link_resolver: nextcloud_webdav
+      remote_file_pattern: "*/2026-10/Empresas*.zip"
+      timeout_seconds: 600
+      auth:
+        type: none
+      pagination:
+        type: none
+      rate_limit:
+        requests_per_minute: 6
+        concurrency: 3
+        backoff_seconds: 60
+
+    extraction:
+      mode: incremental
+      checkpoint_field: release_month
+      checkpoint_strategy: max_value
+      dead_letter_max_items: 5
+      retry:
+        max_attempts: 3
+        backoff_strategy: exponential
+        backoff_seconds: 30
+
+    schema:
+      contract: conf/contracts/receita_federal/cnpj_empresas.yaml
+    spark:
+      input_format: csv
+      write_mode: append
+      partition_by:
+        - ingestion_date
+      read_options:
+        header: "false"
+        sep: ";"
+        encoding: "ISO-8859-1"
+        inferSchema: "false"
+        escape: '"'
+
+    outputs:
+      raw:
+        path: data/raw/receita_federal/cnpj/empresas
+        format: binary
+      bronze:
+        path: data/bronze/receita_federal/cnpj/empresas
+        format: iceberg
+        namespace: bronze__receita_federal
+        table_name: cnpj_empresas
+        shared_with:
+          - receita_federal__cnpj__empresas_full_refresh
+      metadata:
+        path: data/metadata/receita_federal/cnpj/empresas
+        format: json
+
+    quality:
+      required_fields:
+        - cnpj_basico
+      unique_fields:
+        - cnpj_basico

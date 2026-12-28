@@ -24,7 +24,7 @@ access:
   method: GET
   format: binary
   link_resolver: nextcloud_webdav
-  remote_file_pattern: "Socios*.zip"
+  remote_file_pattern: "*/2026-10/Socios*.zip"
   timeout_seconds: 600
   auth:
     type: none
@@ -56,6 +56,7 @@ spark:
     sep: ";"
     encoding: "ISO-8859-1"
     inferSchema: "false"
+    escape: '"'
 
 outputs:
   raw:
