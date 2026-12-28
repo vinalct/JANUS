@@ -39,7 +39,7 @@ def test_every_checked_in_source_loads_without_deprecations() -> None:
     deprecated = {
         source.source_id: source.deprecations for source in registry.sources if source.deprecations
     }
-    assert len(registry.sources) == 31
+    assert len(registry.sources) == 34
     assert deprecated == {}, f"checked-in source declarations need migration: {deprecated}"
     assert not [warning for warning in emitted if warning.category is DeprecationWarning]
 

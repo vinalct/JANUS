@@ -32,7 +32,7 @@ from tests.support.semantics_fixtures import (
 )
 
 SEMANTICS_MODULE = REPO_ROOT / "src" / "janus" / "registry" / "semantics.py"
-CHECKED_IN_ENTRIES = 31
+CHECKED_IN_ENTRIES = 34
 
 
 def _semantic_issues(

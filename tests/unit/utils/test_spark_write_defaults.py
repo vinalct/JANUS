@@ -27,7 +27,7 @@ def test_profile_defaults_load_and_plan_all_31_sources(profile, size):
     defaults = read_spark_write_defaults(load_environment_config(profile, PROJECT_ROOT))
     assert defaults == SparkWriteDefaults(size, None)
     registry = load_registry(PROJECT_ROOT, write_defaults=defaults)
-    assert len(registry.sources) == 31
+    assert len(registry.sources) == 34
     planner = Planner()
     for source in registry.sources:
         planned = planner.plan(

@@ -12,7 +12,7 @@ def test_quality_expectations_are_recorded_in_every_active_contract() -> None:
     registry = load_registry(PROJECT_ROOT)
     declared = [source for source in registry.sources if source.schema.contract]
 
-    assert len(declared) == 31
+    assert len(declared) == 34
     assert len({source.schema.contract for source in declared}) == 30
 
     for source in declared:

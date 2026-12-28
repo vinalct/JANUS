@@ -122,14 +122,14 @@ def _collect(registry, session, source_ids=None, *, catalog_name="janus"):
     )
 
 
-def test_all_31_checked_in_sources_include_30_disabled_and_30_unique_tables(now):
+def test_all_34_checked_in_sources_include_33_disabled_and_30_unique_tables(now):
     registry = load_registry(PROJECT_ROOT)
     tables = set(EXPECTED_IDENTIFIERS.values())
     session = FakeSession(tables | {"bronze.foreign_table"})
     result = _collect(registry, session)
 
-    assert len(registry.sources) == 31
-    assert sum(not source.enabled for source in registry.sources) == 30
+    assert len(registry.sources) == 34
+    assert sum(not source.enabled for source in registry.sources) == 33
     assert len(result) == 30
     assert {source: table.table_identifier for table in result for source in table.source_ids} == (
         EXPECTED_IDENTIFIERS

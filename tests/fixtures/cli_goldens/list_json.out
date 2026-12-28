@@ -2,7 +2,7 @@
   "counts": {
     "edges": 4,
     "enabled": 1,
-    "sources": 31
+    "sources": 34
   },
   "sources": [
     {
@@ -166,6 +166,26 @@
       "variant": "static_file"
     },
     {
+      "bronze_table": "bronze__receita_federal.cnpj_empresas",
+      "domain": "receita_federal",
+      "downstreams": [],
+      "enabled": false,
+      "family": "file",
+      "hook": "receita_federal.cnpj_monthly_release",
+      "mode": "incremental",
+      "name": "Receita Federal - CNPJ Empresas",
+      "source_id": "receita_federal__cnpj__empresas_incremental",
+      "tags": [
+        "bulk-file",
+        "cnpj",
+        "empresas",
+        "federal",
+        "receita-federal"
+      ],
+      "upstreams": [],
+      "variant": "versioned_file"
+    },
+    {
       "bronze_table": "bronze__receita_federal.cnpj_estabelecimentos",
       "domain": "receita_federal",
       "downstreams": [],
@@ -184,6 +204,26 @@
       ],
       "upstreams": [],
       "variant": "static_file"
+    },
+    {
+      "bronze_table": "bronze__receita_federal.cnpj_estabelecimentos",
+      "domain": "receita_federal",
+      "downstreams": [],
+      "enabled": false,
+      "family": "file",
+      "hook": "receita_federal.cnpj_monthly_release",
+      "mode": "incremental",
+      "name": "Receita Federal - CNPJ Estabelecimentos",
+      "source_id": "receita_federal__cnpj__estabelecimentos_incremental",
+      "tags": [
+        "bulk-file",
+        "cnpj",
+        "estabelecimentos",
+        "federal",
+        "receita-federal"
+      ],
+      "upstreams": [],
+      "variant": "versioned_file"
     },
     {
       "bronze_table": "bronze__receita_federal.cnpj_motivos",
@@ -304,6 +344,26 @@
       ],
       "upstreams": [],
       "variant": "static_file"
+    },
+    {
+      "bronze_table": "bronze__receita_federal.cnpj_simples",
+      "domain": "receita_federal",
+      "downstreams": [],
+      "enabled": false,
+      "family": "file",
+      "hook": "receita_federal.cnpj_monthly_release",
+      "mode": "incremental",
+      "name": "Receita Federal - CNPJ Simples",
+      "source_id": "receita_federal__cnpj__simples_incremental",
+      "tags": [
+        "bulk-file",
+        "cnpj",
+        "federal",
+        "receita-federal",
+        "simples"
+      ],
+      "upstreams": [],
+      "variant": "versioned_file"
     },
     {
       "bronze_table": "bronze__receita_federal.cnpj_socios",

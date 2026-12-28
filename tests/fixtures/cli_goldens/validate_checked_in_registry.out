@@ -1,11 +1,11 @@
 {
   "counts": {
-    "disabled": 30,
+    "disabled": 33,
     "edges": 4,
     "enabled": 1,
     "issues": 0,
-    "nodes": 31,
-    "sources": 31,
+    "nodes": 34,
+    "sources": 34,
     "unverified_required_fields": 0
   },
   "issues": [],
@@ -101,6 +101,17 @@
       "variant": "static_file"
     },
     {
+      "dispatch_path": "file.versioned_file",
+      "enabled": false,
+      "family": "file",
+      "hook": "receita_federal.cnpj_monthly_release",
+      "hook_implementation": "CnpjMonthlyReleaseHook",
+      "issues": [],
+      "planned": true,
+      "source_id": "receita_federal__cnpj__empresas_incremental",
+      "variant": "versioned_file"
+    },
+    {
       "dispatch_path": "file.static_file",
       "enabled": false,
       "family": "file",
@@ -110,6 +121,17 @@
       "planned": true,
       "source_id": "receita_federal__cnpj__estabelecimentos_full_refresh",
       "variant": "static_file"
+    },
+    {
+      "dispatch_path": "file.versioned_file",
+      "enabled": false,
+      "family": "file",
+      "hook": "receita_federal.cnpj_monthly_release",
+      "hook_implementation": "CnpjMonthlyReleaseHook",
+      "issues": [],
+      "planned": true,
+      "source_id": "receita_federal__cnpj__estabelecimentos_incremental",
+      "variant": "versioned_file"
     },
     {
       "dispatch_path": "file.static_file",
@@ -176,6 +198,17 @@
       "planned": true,
       "source_id": "receita_federal__cnpj__simples_full_refresh",
       "variant": "static_file"
+    },
+    {
+      "dispatch_path": "file.versioned_file",
+      "enabled": false,
+      "family": "file",
+      "hook": "receita_federal.cnpj_monthly_release",
+      "hook_implementation": "CnpjMonthlyReleaseHook",
+      "issues": [],
+      "planned": true,
+      "source_id": "receita_federal__cnpj__simples_incremental",
+      "variant": "versioned_file"
     },
     {
       "dispatch_path": "file.static_file",

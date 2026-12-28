@@ -16,7 +16,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 SOURCES_ROOT = PROJECT_ROOT / "conf" / "sources"
 CONTRACTS_ROOT = PROJECT_ROOT / "conf" / "contracts"
 EXPECTED_SOURCE_FILES = 21
-EXPECTED_SOURCE_ENTRIES = 31
+EXPECTED_SOURCE_ENTRIES = 34
 EXPECTED_CONTRACT_FILES = 30
 
 # Live Transparency sources require a token and sampled response before review.

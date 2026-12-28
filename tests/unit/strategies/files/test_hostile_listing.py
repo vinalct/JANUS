@@ -364,7 +364,7 @@ def test_every_cnpj_source_keeps_every_recorded_candidate():
         if source.access.link_resolver == "nextcloud_webdav"
     ]
 
-    assert len(cnpj_sources) == 10, f"expected ten CNPJ sources, found {len(cnpj_sources)}"
+    assert len(cnpj_sources) == 13, f"expected thirteen CNPJ sources, found {len(cnpj_sources)}"
 
     for source in cnpj_sources:
         access = source.access

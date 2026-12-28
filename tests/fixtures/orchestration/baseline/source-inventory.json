@@ -1,5 +1,17 @@
 {
   "duplicates": {
+    "bronze__receita_federal.cnpj_empresas": [
+      "receita_federal__cnpj__empresas_full_refresh",
+      "receita_federal__cnpj__empresas_incremental"
+    ],
+    "bronze__receita_federal.cnpj_estabelecimentos": [
+      "receita_federal__cnpj__estabelecimentos_full_refresh",
+      "receita_federal__cnpj__estabelecimentos_incremental"
+    ],
+    "bronze__receita_federal.cnpj_simples": [
+      "receita_federal__cnpj__simples_full_refresh",
+      "receita_federal__cnpj__simples_incremental"
+    ],
     "bronze__transparencia.gastos_cartoes__cartoes": [
       "transparencia__gastos_cartoes__cartoes__full_refresh",
       "transparencia__gastos_cartoes__cartoes__incremental"
@@ -86,7 +98,7 @@
     {
       "bronze_path": "data/bronze/receita_federal/cnpj/empresas",
       "enabled": false,
-      "entry": "$",
+      "entry": "sources[0]",
       "format": "iceberg",
       "namespace": "bronze__receita_federal",
       "physical_table": "bronze__receita_federal.cnpj_empresas",
@@ -95,13 +107,35 @@
       "yaml": "conf/sources/receita_federal/cnpj/empresas.yaml"
     },
     {
+      "bronze_path": "data/bronze/receita_federal/cnpj/empresas",
+      "enabled": false,
+      "entry": "sources[1]",
+      "format": "iceberg",
+      "namespace": "bronze__receita_federal",
+      "physical_table": "bronze__receita_federal.cnpj_empresas",
+      "source_id": "receita_federal__cnpj__empresas_incremental",
+      "table_name": "cnpj_empresas",
+      "yaml": "conf/sources/receita_federal/cnpj/empresas.yaml"
+    },
+    {
       "bronze_path": "data/bronze/receita_federal/cnpj/estabelecimentos",
       "enabled": false,
-      "entry": "$",
+      "entry": "sources[0]",
       "format": "iceberg",
       "namespace": "bronze__receita_federal",
       "physical_table": "bronze__receita_federal.cnpj_estabelecimentos",
       "source_id": "receita_federal__cnpj__estabelecimentos_full_refresh",
+      "table_name": "cnpj_estabelecimentos",
+      "yaml": "conf/sources/receita_federal/cnpj/estabelecimentos.yaml"
+    },
+    {
+      "bronze_path": "data/bronze/receita_federal/cnpj/estabelecimentos",
+      "enabled": false,
+      "entry": "sources[1]",
+      "format": "iceberg",
+      "namespace": "bronze__receita_federal",
+      "physical_table": "bronze__receita_federal.cnpj_estabelecimentos",
+      "source_id": "receita_federal__cnpj__estabelecimentos_incremental",
       "table_name": "cnpj_estabelecimentos",
       "yaml": "conf/sources/receita_federal/cnpj/estabelecimentos.yaml"
     },
@@ -163,11 +197,22 @@
     {
       "bronze_path": "data/bronze/receita_federal/cnpj/simples",
       "enabled": false,
-      "entry": "$",
+      "entry": "sources[0]",
       "format": "iceberg",
       "namespace": "bronze__receita_federal",
       "physical_table": "bronze__receita_federal.cnpj_simples",
       "source_id": "receita_federal__cnpj__simples_full_refresh",
+      "table_name": "cnpj_simples",
+      "yaml": "conf/sources/receita_federal/cnpj/simples.yaml"
+    },
+    {
+      "bronze_path": "data/bronze/receita_federal/cnpj/simples",
+      "enabled": false,
+      "entry": "sources[1]",
+      "format": "iceberg",
+      "namespace": "bronze__receita_federal",
+      "physical_table": "bronze__receita_federal.cnpj_simples",
+      "source_id": "receita_federal__cnpj__simples_incremental",
       "table_name": "cnpj_simples",
       "yaml": "conf/sources/receita_federal/cnpj/simples.yaml"
     },
