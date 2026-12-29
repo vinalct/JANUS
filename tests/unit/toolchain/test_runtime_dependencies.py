@@ -11,7 +11,7 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PYPROJECT = PROJECT_ROOT / "pyproject.toml"
 REQUIREMENTS = PROJECT_ROOT / "requirements.txt"
-EXPECTED_RUNTIME_DEPENDENCIES = ("PyYAML", "certifi", "pyspark", "pyiceberg")
+EXPECTED_RUNTIME_DEPENDENCIES = ("PyYAML", "certifi", "pyspark", "pyiceberg", "pyarrow")
 EXPECTED_DEV_DEPENDENCIES = (
     "jsonschema",
     "mypy",
@@ -25,6 +25,10 @@ CI_ONLY_DEV_DEPENDENCIES = {"pip-audit"}
 PYICEBERG_RUNTIME_REQUIREMENT = (
     "pyiceberg[pyarrow,pyiceberg-core,sql-postgres,sql-sqlite,s3fs]==0.12.0"
 )
+
+# pyarrow writes the runs table that Spark reads back. 27.0 defaults to Parquet v2 pages, whose
+# RLE booleans Iceberg 1.10.1's vectorized reader refuses, so it may not float with pyiceberg.
+PYARROW_RUNTIME_REQUIREMENT = "pyarrow==26.0.0"
 
 _REQUIREMENT_NAME = re.compile(r"^\s*([A-Za-z0-9._-]+)")
 
@@ -56,7 +60,7 @@ def test_the_sweep_actually_read_the_declarations():
     assert _dev(), "no dev dependencies were parsed — the optional-dependencies table moved"
 
 
-def test_the_runtime_dependencies_are_the_four_the_project_ships():
+def test_the_runtime_dependencies_are_the_five_the_project_ships():
     assert tuple(_distribution(item) for item in _runtime()) == tuple(
         name.lower() for name in EXPECTED_RUNTIME_DEPENDENCIES
     )
@@ -73,6 +77,10 @@ def test_order_15_deliberately_promotes_pyiceberg_to_runtime():
     assert all(_distribution(item) != "pyiceberg" for item in _dev()), (
         "pyiceberg must have one declaration: moved it from dev to runtime"
     )
+
+
+def test_pyarrow_is_pinned_to_a_version_whose_parquet_spark_can_read():
+    assert PYARROW_RUNTIME_REQUIREMENT in _runtime()
 
 
 def test_every_runtime_dependency_is_declared_once_and_pinned_exactly():
