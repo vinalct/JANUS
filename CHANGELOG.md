@@ -6,6 +6,33 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While the major version is 0,
 a minor release may change the CLI, the source YAML schema or the `metadata.runs` schema.
 
+## [0.1.1] - 2026-12-29
+
+Reference version for the post-graduation project evaluation, replacing 0.1.0. Outside the source
+hooks, the code under `src/` changes only in its version number.
+
+### Added
+
+- The `receita_federal.cnpj_monthly_release` hook, which loads one CNPJ monthly release per run,
+  oldest first, starting after the stored checkpoint.
+- Incremental sources for the CNPJ Simples, Empresas and Estabelecimentos tables.
+
+### Changed
+
+- The full-refresh CNPJ sources select one monthly release (`2026-10`). Without the month, the
+  filter matched the files of every release in the share.
+- The card expenses sources read short, recent windows instead of 2005 to 2025.
+- The incremental Empresas and Estabelecimentos sources download with `concurrency: 3`.
+- CI runners are pinned to `ubuntu-24.04`.
+
+### Fixed
+
+- Quoted values in the large CNPJ files are parsed with the right escape character.
+- The school census contract declares all 426 columns of the 2024 file.
+- `pyarrow` is pinned to 26.0.0, because 27.0 writes Parquet pages that the Spark reader of
+  Iceberg 1.10.1 refuses.
+- `certifi` is updated to 2026.11.20.
+
 ## [0.1.0] - 2026-10-16
 
 First tagged release of JANUS, a metadata-driven Apache Spark framework that ingests Brazilian
@@ -164,4 +191,5 @@ the reference version for the post-graduation project evaluation.
 - Spark is the only compute engine.
 - Execution is batch only, and the policy accepts only public, federal sources.
 
+[0.1.1]: https://github.com/vinalct/janus/releases/tag/v0.1.1
 [0.1.0]: https://github.com/vinalct/janus/releases/tag/v0.1.0

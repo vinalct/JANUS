@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/vinalct/janus/v0.1.0/docs/schemas/openlineage/JanusRunFacet.json",
+  "$id": "https://raw.githubusercontent.com/vinalct/janus/v0.1.1/docs/schemas/openlineage/JanusRunFacet.json",
   "description": "Optional contract identity and contract enforcement properties are additive. they are not required so existing facet payloads remain valid, which is why the $id tag is unchanged.",
   "$defs": {
     "NullableString": {

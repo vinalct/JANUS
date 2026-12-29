@@ -25,7 +25,7 @@ sources:
       method: GET
       format: binary
       link_resolver: nextcloud_webdav
-      remote_file_pattern: "Estabelecimentos*.zip"
+      remote_file_pattern: "*/2026-10/Estabelecimentos*.zip"
       timeout_seconds: 600
       auth:
         type: none

@@ -10,20 +10,20 @@
   "job": {
     "facets": {
       "documentation": {
-        "_producer": "https://github.com/vinalct/janus/tree/v0.1.0",
+        "_producer": "https://github.com/vinalct/janus/tree/v0.1.1",
         "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/DocumentationJobFacet.json#/$defs/DocumentationJobFacet",
         "contentType": "text/plain",
         "description": "Contract example that exercises the api family against example.invalid; not a live source."
       },
       "jobType": {
-        "_producer": "https://github.com/vinalct/janus/tree/v0.1.0",
+        "_producer": "https://github.com/vinalct/janus/tree/v0.1.1",
         "_schemaURL": "https://openlineage.io/spec/facets/2-0-4/JobTypeJobFacet.json#/$defs/JobTypeJobFacet",
         "integration": "JANUS",
         "jobType": "INGESTION",
         "processingType": "BATCH"
       },
       "sourceCodeLocation": {
-        "_producer": "https://github.com/vinalct/janus/tree/v0.1.0",
+        "_producer": "https://github.com/vinalct/janus/tree/v0.1.1",
         "_schemaURL": "https://openlineage.io/spec/facets/1-1-0/SourceCodeLocationJobFacet.json#/$defs/SourceCodeLocationJobFacet",
         "path": "conf/sources/consumer.yaml",
         "type": "file",
@@ -40,7 +40,7 @@
       "namespace": "file",
       "outputFacets": {
         "outputStatistics": {
-          "_producer": "https://github.com/vinalct/janus/tree/v0.1.0",
+          "_producer": "https://github.com/vinalct/janus/tree/v0.1.1",
           "_schemaURL": "https://openlineage.io/spec/facets/1-0-2/OutputStatisticsOutputDatasetFacet.json#/$defs/OutputStatisticsOutputDatasetFacet",
           "rowCount": 1
         }
@@ -49,7 +49,7 @@
     {
       "facets": {
         "schema": {
-          "_producer": "https://github.com/vinalct/janus/tree/v0.1.0",
+          "_producer": "https://github.com/vinalct/janus/tree/v0.1.1",
           "_schemaURL": "https://openlineage.io/spec/facets/1-1-1/SchemaDatasetFacet.json#/$defs/SchemaDatasetFacet",
           "fields": [
             {
@@ -69,19 +69,19 @@
       "namespace": "iceberg://janus/s3%3A%2F%2Fjanus-bronze%2Fwarehouse",
       "outputFacets": {
         "outputStatistics": {
-          "_producer": "https://github.com/vinalct/janus/tree/v0.1.0",
+          "_producer": "https://github.com/vinalct/janus/tree/v0.1.1",
           "_schemaURL": "https://openlineage.io/spec/facets/1-0-2/OutputStatisticsOutputDatasetFacet.json#/$defs/OutputStatisticsOutputDatasetFacet",
           "rowCount": 2
         }
       }
     }
   ],
-  "producer": "https://github.com/vinalct/janus/tree/v0.1.0",
+  "producer": "https://github.com/vinalct/janus/tree/v0.1.1",
   "run": {
     "facets": {
       "janusRun": {
-        "_producer": "https://github.com/vinalct/janus/tree/v0.1.0",
-        "_schemaURL": "https://raw.githubusercontent.com/vinalct/janus/v0.1.0/docs/schemas/openlineage/JanusRunFacet.json#/$defs/JanusRunFacet",
+        "_producer": "https://github.com/vinalct/janus/tree/v0.1.1",
+        "_schemaURL": "https://raw.githubusercontent.com/vinalct/janus/v0.1.1/docs/schemas/openlineage/JanusRunFacet.json#/$defs/JanusRunFacet",
         "artifacts": [
           {
             "checksum": "abc123",

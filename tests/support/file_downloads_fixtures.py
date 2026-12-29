@@ -101,7 +101,12 @@ def _source_mapping(
         entry for entry in document["sources"] if entry["source_id"] == TEMPLATE_SOURCE_ID
     )
     mapping.update(source_id=source_id, name=source_id, enabled=True)
-    mapping["access"].update(url=f"{FIXTURE_HOST}/index.php/s/{SHARE_TOKEN}", timeout_seconds=5)
+    mapping["access"].update(
+        url=f"{FIXTURE_HOST}/index.php/s/{SHARE_TOKEN}",
+        # The recorded listing belongs to another release than the checked-in filter.
+        remote_file_pattern="Empresas*.zip",
+        timeout_seconds=5,
+    )
     mapping["access"]["rate_limit"].update(
         requests_per_minute=None, concurrency=concurrency, backoff_seconds=1,
     )

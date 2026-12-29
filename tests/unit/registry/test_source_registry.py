@@ -57,7 +57,7 @@ def test_checked_in_registry_loads_cnpj_entity_source_contracts():
     assert source.source_hook is None
     contract = registry.contract_for(source.source_id)
 
-    assert source.access.remote_file_pattern == "Empresas*.zip"
+    assert source.access.remote_file_pattern == "*/2026-10/Empresas*.zip"
     assert source.schema.contract == "conf/contracts/receita_federal/cnpj_empresas.yaml"
     assert contract is not None
     assert contract.status == "active"
