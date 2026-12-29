@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from tests.support.file_downloads import ScriptedFileServer, UrlResponse
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+TEMPLATE_SOURCE_ID = "receita_federal__cnpj__empresas_full_refresh"
 FIXTURE_HOST = "https://files.download.test"
 SHARE_TOKEN = "fixture-share"
 WEBDAV_URL = f"{FIXTURE_HOST}/public.php/webdav/"
@@ -93,8 +94,11 @@ def deterministic_zip(members: Mapping[str, bytes]) -> bytes:
 def _source_mapping(
     root: Path, *, source_id: str, concurrency: int, dead_letter_max_items: int,
 ) -> dict[str, Any]:
-    mapping = yaml.safe_load(
+    document = yaml.safe_load(
         (PROJECT_ROOT / "conf/sources/receita_federal/cnpj/empresas.yaml").read_text("utf-8")
+    )
+    mapping = next(
+        entry for entry in document["sources"] if entry["source_id"] == TEMPLATE_SOURCE_ID
     )
     mapping.update(source_id=source_id, name=source_id, enabled=True)
     mapping["access"].update(url=f"{FIXTURE_HOST}/index.php/s/{SHARE_TOKEN}", timeout_seconds=5)
