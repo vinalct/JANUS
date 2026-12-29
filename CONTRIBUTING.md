@@ -70,7 +70,7 @@ python -m pip install \
   mypy==2.2.0 \
   pytest==9.0.3 \
   PyYAML==6.0.3 \
-  certifi==2026.2.25
+  certifi==2026.11.20
 
 ruff check src tests && mypy && pytest tests/unit -ra
 ```
