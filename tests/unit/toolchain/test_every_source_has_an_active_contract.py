@@ -23,8 +23,8 @@ EXPECTED_CONTRACT_FILES = 30
 PENDING_ACTIVATION: dict[str, dict[str, str]] = {
     source_id: {
         "since": "2026-09-23",
-        "review_by": "2026-10-23",
-        "reason": "No token or saved run; draft reflects the published DTO only.",
+        "review_by": "2027-07-31",
+        "reason": "Disabled and never run; draft reflects the published DTO, not a response.",
     }
     for source_id in (
         "transparencia__contratos__contratos__full_refresh",
