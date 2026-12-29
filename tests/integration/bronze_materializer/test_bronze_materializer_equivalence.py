@@ -18,6 +18,7 @@ from janus.strategies.api import ApiResponse, ApiStrategy
 from janus.strategies.files import FileStrategy
 from janus.utils.storage import StorageLayout
 from tests.support.contracts import with_registry_contract
+from tests.support.inep_fixture import inep_csv
 from tests.support.spark_sessions import sqlite_catalog_target, start_session
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -37,19 +38,6 @@ ARCHIVE_ROOT = "microdados_censo_escolar_2024"
 ARCHIVE_FILE_PATTERN = "*/dados/*.csv"
 ARCHIVE_MEMBER_COUNT = 6
 ROWS_PER_MEMBER = 2
-CSV_COLUMNS = (
-    "NU_ANO_CENSO",
-    "CO_ENTIDADE",
-    "NO_ENTIDADE",
-    "CO_UF",
-    "SG_UF",
-    "CO_MUNICIPIO",
-    "NO_MUNICIPIO",
-    "TP_DEPENDENCIA",
-    "TP_LOCALIZACAO",
-    "TP_SITUACAO_FUNCIONAMENTO",
-    "QT_MAT_BAS",
-)
 
 
 @dataclass(slots=True)
@@ -351,26 +339,22 @@ def _build_multi_member_archive(project_root: Path) -> Path:
 
 
 def _member_csv(member_index: int) -> str:
-    lines = [";".join(CSV_COLUMNS)]
-    for row_index in range(1, ROWS_PER_MEMBER + 1):
-        lines.append(
-            ";".join(
-                (
-                    "2024",
-                    f"11{member_index:02d}{row_index:04d}",
-                    f"ESCOLA MUNICIPAL {member_index:02d}-{row_index:02d}",
-                    "11",
-                    "RO",
-                    "1100205",
-                    "PORTO VELHO",
-                    str((member_index + row_index) % 3 + 1),
-                    "1",
-                    "1",
-                    str(100 * member_index + row_index),
-                )
-            )
-        )
-    return "\n".join(lines) + "\n"
+    return inep_csv(
+        {
+            "NU_ANO_CENSO": "2024",
+            "CO_ENTIDADE": f"11{member_index:02d}{row_index:04d}",
+            "NO_ENTIDADE": f"ESCOLA MUNICIPAL {member_index:02d}-{row_index:02d}",
+            "CO_UF": "11",
+            "SG_UF": "RO",
+            "CO_MUNICIPIO": "1100205",
+            "NO_MUNICIPIO": "PORTO VELHO",
+            "TP_DEPENDENCIA": str((member_index + row_index) % 3 + 1),
+            "TP_LOCALIZACAO": "1",
+            "TP_SITUACAO_FUNCIONAMENTO": "1",
+            "QT_MAT_BAS": str(100 * member_index + row_index),
+        }
+        for row_index in range(1, ROWS_PER_MEMBER + 1)
+    )
 
 
 def _cloned_file_source_config(project_root: Path, *, archive_path: Path) -> SourceConfig:

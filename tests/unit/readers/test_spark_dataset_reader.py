@@ -224,5 +224,5 @@ def test_reader_captures_csv_parse_failure_and_extra_field(spark):
 
     corrupt = [row["_janus_corrupt_record"] for row in frame.collect()]
     assert len([value for value in corrupt if value is not None]) == 2
-    assert any(value and value.endswith(";abc") for value in corrupt)
+    assert any(value and ";abc;" in value for value in corrupt)
     assert any(value and value.endswith(";EXTRA") for value in corrupt)

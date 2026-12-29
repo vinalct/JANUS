@@ -9,8 +9,8 @@
   "baseline_goldens": {
     "bronze_materializer_inep": {
       "identifier": "bronze_inep.censo_escolar_microdados",
-      "schema_digest": "0db90d907cc5abc7126f88561c070af9cd46aab8e073f1bbb3ae36a9ddf157da",
-      "row_digest": "1c5932ea18c6bfa3417034772c2eefd2de5122662c1f63f52db007e62c46f5ec",
+      "schema_digest": "a3931f3866921a030709163cf524fd113e020be369793adafd23fc1e2bc7f1c0",
+      "row_digest": "525f901c4d4e3b66c1366f37b93e9e30fcd40fccd163b94acfce8cfdd468cdf8",
       "row_count": "12"
     },
     "dados_abertos_catalog_conjunto_dados": {
@@ -33,8 +33,8 @@
     },
     "inep_censo_escolar_microdados": {
       "identifier": "bronze_inep.censo_escolar_microdados",
-      "schema_digest": "0db90d907cc5abc7126f88561c070af9cd46aab8e073f1bbb3ae36a9ddf157da",
-      "row_digest": "6f41cd5e94b0f5e697e4dbc82325864919c7e3d79aacb940fb85b62e4cf06cd3",
+      "schema_digest": "a3931f3866921a030709163cf524fd113e020be369793adafd23fc1e2bc7f1c0",
+      "row_digest": "2bd63a734440897aaa73f2dc599e7d9421e317b2860f5d550d751632ae25e287",
       "row_count": "3"
     },
     "transparencia_servidores_por_orgao": {

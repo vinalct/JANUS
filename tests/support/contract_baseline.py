@@ -33,6 +33,7 @@ from janus.schema_contracts import resolve_contract_path_for_plan, resolve_spark
 from janus.strategies.api import ApiResponse, ApiStrategy
 from janus.strategies.catalog import CatalogStrategy
 from janus.strategies.files import FileStrategy
+from tests.support.inep_fixture import inep_csv
 from tests.support.spark_sessions import CatalogTarget, sqlite_catalog_target
 
 STARTED_AT = datetime(2026, 9, 16, 12, 0, tzinfo=UTC)
@@ -90,19 +91,6 @@ _ENVIRONMENT_CONFIG = {
 _INEP_ARCHIVE_NAME = "microdados_censo_escolar_2024.zip"
 _INEP_ARCHIVE_MEMBER = (
     "microdados_censo_escolar_2024/dados/microdados_ed_basica_2024.csv"
-)
-_MULTI_MEMBER_COLUMNS = (
-    "NU_ANO_CENSO",
-    "CO_ENTIDADE",
-    "NO_ENTIDADE",
-    "CO_UF",
-    "SG_UF",
-    "CO_MUNICIPIO",
-    "NO_MUNICIPIO",
-    "TP_DEPENDENCIA",
-    "TP_LOCALIZACAO",
-    "TP_SITUACAO_FUNCIONAMENTO",
-    "QT_MAT_BAS",
 )
 
 
@@ -486,26 +474,22 @@ def _build_inep_archive(case: BronzeCase, project_root: Path, case_root: Path) -
 
 
 def _multi_member_csv(member_index: int) -> str:
-    lines = [";".join(_MULTI_MEMBER_COLUMNS)]
-    for row_index in range(1, 3):
-        lines.append(
-            ";".join(
-                (
-                    "2024",
-                    f"11{member_index:02d}{row_index:04d}",
-                    f"ESCOLA MUNICIPAL {member_index:02d}-{row_index:02d}",
-                    "11",
-                    "RO",
-                    "1100205",
-                    "PORTO VELHO",
-                    str((member_index + row_index) % 3 + 1),
-                    "1",
-                    "1",
-                    str(100 * member_index + row_index),
-                )
-            )
-        )
-    return "\n".join(lines) + "\n"
+    return inep_csv(
+        {
+            "NU_ANO_CENSO": "2024",
+            "CO_ENTIDADE": f"11{member_index:02d}{row_index:04d}",
+            "NO_ENTIDADE": f"ESCOLA MUNICIPAL {member_index:02d}-{row_index:02d}",
+            "CO_UF": "11",
+            "SG_UF": "RO",
+            "CO_MUNICIPIO": "1100205",
+            "NO_MUNICIPIO": "PORTO VELHO",
+            "TP_DEPENDENCIA": str((member_index + row_index) % 3 + 1),
+            "TP_LOCALIZACAO": "1",
+            "TP_SITUACAO_FUNCIONAMENTO": "1",
+            "QT_MAT_BAS": str(100 * member_index + row_index),
+        }
+        for row_index in range(1, 3)
+    )
 
 
 def _strategy_for(case: BronzeCase, project_root: Path, case_root: Path):

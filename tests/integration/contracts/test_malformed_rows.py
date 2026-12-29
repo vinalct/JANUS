@@ -209,7 +209,7 @@ def test_a_strict_inep_csv_counts_the_bad_integer_and_the_extra_field(factory, t
     run = _run(case, tmp_path, factory, [[]], run_id="mr-csv-inep", handoff_artifacts=(handoff,))
 
     samples = _assert_refused_as_malformed(run, count=2)
-    assert any(sample.endswith(";abc") for sample in samples)
+    assert any(";abc;" in sample for sample in samples)
     assert any(sample.endswith(";EXTRA") for sample in samples)
     assert _table_state(factory, case.bronze_table) == (None, [])
 

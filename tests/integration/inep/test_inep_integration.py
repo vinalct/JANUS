@@ -21,6 +21,7 @@ from janus.strategies.files import FileStrategy
 from janus.utils.storage import StorageLayout, bronze_table_identifier
 from janus.writers import SparkDatasetWriter
 from tests.support.contracts import with_registry_contract
+from tests.support.inep_fixture import INEP_COLUMNS
 from tests.support.spark_sessions import build_iceberg_session
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -28,19 +29,7 @@ FIXTURES_DIR = PROJECT_ROOT / "tests" / "fixtures" / "inep"
 SOURCE_ID = "inep_censo_escolar_microdados"
 ARCHIVE_NAME = "microdados_censo_escolar_2024.zip"
 ARCHIVE_MEMBER = "microdados_censo_escolar_2024/dados/microdados_ed_basica_2024.csv"
-SCHEMA_FIELDS = (
-    "NU_ANO_CENSO",
-    "CO_ENTIDADE",
-    "NO_ENTIDADE",
-    "CO_UF",
-    "SG_UF",
-    "CO_MUNICIPIO",
-    "NO_MUNICIPIO",
-    "TP_DEPENDENCIA",
-    "TP_LOCALIZACAO",
-    "TP_SITUACAO_FUNCIONAMENTO",
-    "QT_MAT_BAS",
-)
+PUBLISHED_COLUMN_COUNT = 426
 
 
 @pytest.fixture(scope="module")
@@ -82,7 +71,8 @@ def test_inep_source_contract_uses_generic_archive_file_strategy():
     assert source_config.outputs.raw.format == "binary"
     assert source_config.outputs.bronze.format == "iceberg"
     assert source_config.outputs.bronze.path == "data/bronze/inep/censo_escolar_microdados"
-    assert _declared_columns(contract_path) == SCHEMA_FIELDS
+    assert len(INEP_COLUMNS) == PUBLISHED_COLUMN_COUNT
+    assert _declared_columns(contract_path) == INEP_COLUMNS
 
 
 def test_inep_archive_extracts_microdata_csv_and_materializes_bronze_and_metadata(
